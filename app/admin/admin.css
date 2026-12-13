@@ -208,3 +208,21 @@ body { margin: 0; background: var(--adm-bg); color: var(--adm-text); font-family
   .adm-split { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
   .adm-preview-box { position: sticky; top: 82px; }
 }
+
+@media print {
+  .adm-sidebar,
+  .adm-topbar,
+  .adm-bottom-nav,
+  .adm-split > .adm-card,
+  .adm-no-print {
+    display: none !important;
+  }
+  .adm-main,
+  .adm-content,
+  .adm-preview-box {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}

@@ -227,9 +227,14 @@ export function RecordForm({
         </section>
 
         <section className="adm-preview-box">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <strong style={{ fontSize: 14 }}>Live Card Preview</strong>
-            <span style={{ fontSize: 12, color: 'var(--adm-muted)' }}>Front &amp; Back</span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 8 }}>
+            <div>
+              <strong style={{ fontSize: 14 }}>Live Card Preview</strong>
+              <span style={{ fontSize: 12, color: 'var(--adm-muted)', marginLeft: 8 }}>Front &amp; Back</span>
+            </div>
+            <button type="button" onClick={() => window.print()} className="adm-btn-orange adm-no-print" style={{ padding: '6px 12px', fontSize: 12 }}>
+              Download PDF
+            </button>
           </div>
           <DemoCard record={previewRecord} qr={previewQr} useDefaultMedia={!editId} />
         </section>

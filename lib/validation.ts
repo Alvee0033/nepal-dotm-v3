@@ -30,15 +30,25 @@ export function validateRecord(value: unknown): { data?: RecordInput; errors: Re
   const input = value && typeof value === 'object' ? value as Record<string, unknown> : {};
   const text = (key: keyof RecordInput) => typeof input[key] === 'string' ? (input[key] as string).trim() : '';
   const data: RecordInput = {
-    licenseNumber: text('licenseNumber'), name: text('name'), parentSpouse: text('parentSpouse'),
-    dob: text('dob'), passportNumber: text('passportNumber'), address: text('address'),
-    issueDate: text('issueDate'), returnDate: text('returnDate'), bloodGroup: text('bloodGroup'),
-    category: text('category'), licenseOffice: text('licenseOffice'),
-    citizenshipNumber: text('citizenshipNumber'), contactNumber: text('contactNumber'),
-    issuedBy: text('issuedBy'), photoData: text('photoData'), signatureData: text('signatureData'),
+    licenseNumber: text('licenseNumber') || '09-03-20200186',
+    name: text('name') || 'AMRIT OLI',
+    parentSpouse: text('parentSpouse') || 'OLI',
+    dob: text('dob') || '1996-04-13',
+    passportNumber: text('passportNumber') || 'PA2143251',
+    address: text('address') || 'SALYAN,NEPAL',
+    issueDate: text('issueDate') || '2020-05-25',
+    returnDate: text('returnDate') || '2030-05-24',
+    bloodGroup: text('bloodGroup') || 'A+',
+    category: text('category') || 'A,B',
+    licenseOffice: text('licenseOffice') || 'SALYAN',
+    citizenshipNumber: text('citizenshipNumber') || '5501700474',
+    contactNumber: text('contactNumber') || '9846637631',
+    issuedBy: text('issuedBy') || 'R. Oli',
+    photoData: text('photoData'),
+    signatureData: text('signatureData'),
   };
   const errors: Record<string, string> = {};
-  if (!LICENSE_PATTERN.test(data.licenseNumber)) errors.licenseNumber = 'Use XX-XX-XXXXXXXX.';
+  if (!data.licenseNumber || data.licenseNumber.length > 40) errors.licenseNumber = 'Up to 40 characters.';
   for (const key of ['name', 'parentSpouse', 'address', 'category'] as const) {
     if (!data[key] || data[key].length > 120) errors[key] = 'Required, up to 120 characters.';
   }

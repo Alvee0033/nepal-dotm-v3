@@ -18,7 +18,7 @@ const EMPTY_RECORD: RecordInput = {
   issueDate: '',
   returnDate: '',
   bloodGroup: '',
-  category: 'A,B',
+  category: '',
   licenseOffice: '',
   citizenshipNumber: '',
   contactNumber: '',
@@ -27,22 +27,65 @@ const EMPTY_RECORD: RecordInput = {
   signatureData: '',
 };
 
-const textFields: [keyof RecordInput, string, string?][] = [
+const DEMO_DEFAULTS: RecordInput = {
+  licenseNumber: '09-03-20200186',
+  name: 'AMRIT OLI',
+  parentSpouse: 'OLI',
+  dob: '1996-04-13',
+  passportNumber: 'PA2143251',
+  address: 'SALYAN,NEPAL',
+  issueDate: '2020-05-25',
+  returnDate: '2030-05-24',
+  bloodGroup: 'A+',
+  category: 'A,B',
+  licenseOffice: 'SALYAN',
+  citizenshipNumber: '5501700474',
+  contactNumber: '9846637631',
+  issuedBy: 'R. Oli',
+  photoData: '',
+  signatureData: '',
+};
+
+const identityFields: [keyof RecordInput, string, string?][] = [
   ['licenseNumber', 'License Number', 'text'],
+  ['category', 'Category', 'text'],
+  ['licenseOffice', 'License Office', 'text'],
+  ['issueDate', 'Date of Issue (D.O.I.)', 'date'],
+  ['returnDate', 'Date of Expiry (D.O.E.)', 'date'],
+  ['issuedBy', 'Issued By (Optional)', 'text'],
+];
+
+const personalFields: [keyof RecordInput, string, string?][] = [
   ['name', 'Full Name', 'text'],
   ['parentSpouse', 'Father / Husband Name', 'text'],
   ['dob', 'Date of Birth', 'date'],
-  ['passportNumber', 'Passport Number', 'text'],
-  ['address', 'Address', 'text'],
-  ['issueDate', 'Date of Issue (D.O.I.)', 'date'],
-  ['returnDate', 'Date of Expiry (D.O.E.)', 'date'],
   ['bloodGroup', 'Blood Group', 'text'],
-  ['category', 'Category', 'text'],
-  ['licenseOffice', 'License Office', 'text'],
+  ['address', 'Address', 'text'],
   ['citizenshipNumber', 'Citizenship Number', 'text'],
+  ['passportNumber', 'Passport Number', 'text'],
   ['contactNumber', 'Contact Number', 'text'],
-  ['issuedBy', 'Issued By (Optional)', 'text'],
 ];
+
+function mergeWithDefaults(form: RecordInput): RecordInput {
+  return {
+    licenseNumber: form.licenseNumber.trim() || DEMO_DEFAULTS.licenseNumber,
+    name: form.name.trim() || DEMO_DEFAULTS.name,
+    parentSpouse: form.parentSpouse.trim() || DEMO_DEFAULTS.parentSpouse,
+    dob: form.dob.trim() || DEMO_DEFAULTS.dob,
+    passportNumber: form.passportNumber.trim() || DEMO_DEFAULTS.passportNumber,
+    address: form.address.trim() || DEMO_DEFAULTS.address,
+    issueDate: form.issueDate.trim() || DEMO_DEFAULTS.issueDate,
+    returnDate: form.returnDate.trim() || DEMO_DEFAULTS.returnDate,
+    bloodGroup: form.bloodGroup.trim() || DEMO_DEFAULTS.bloodGroup,
+    category: form.category.trim() || DEMO_DEFAULTS.category,
+    licenseOffice: form.licenseOffice.trim() || DEMO_DEFAULTS.licenseOffice,
+    citizenshipNumber: form.citizenshipNumber.trim() || DEMO_DEFAULTS.citizenshipNumber,
+    contactNumber: form.contactNumber.trim() || DEMO_DEFAULTS.contactNumber,
+    issuedBy: form.issuedBy.trim() || DEMO_DEFAULTS.issuedBy,
+    photoData: form.photoData,
+    signatureData: form.signatureData,
+  };
+}
 
 function readUpload(file: File, onDone: (data: string) => void, onError: (message: string) => void) {
   if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) return onError('Use PNG, JPG, or WebP.');
@@ -67,23 +110,26 @@ export function RecordForm({
   const [error, setError] = useState('');
   const [previewQr, setPreviewQr] = useState('');
 
+  const previewRecord = editId ? form : mergeWithDefaults(form);
+
   useEffect(() => {
     const base = typeof window !== 'undefined' ? window.location.origin : 'https://dotm.dlimsvr.com';
-    const target = `${base}/verify/${encodeURIComponent(form.licenseNumber || 'sample')}`;
+    const target = `${base}/verify/${encodeURIComponent(previewRecord.licenseNumber || 'sample')}`;
     QRCode.toDataURL(target, { width: 140, margin: 1, errorCorrectionLevel: 'M' }).then(setPreviewQr).catch(() => {});
-  }, [form.licenseNumber]);
+  }, [previewRecord.licenseNumber]);
 
   async function save(e: FormEvent) {
     e.preventDefault();
     setSaving(true);
     setError('');
     try {
+      const payload = editId ? form : mergeWithDefaults(form);
       const url = editId ? `/api/admin/records/${editId}` : '/api/admin/records';
       const method = editId ? 'PUT' : 'POST';
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -103,43 +149,70 @@ export function RecordForm({
       username={username}
       active="new"
       title={editId ? 'Edit License Card' : 'New License Card'}
-      subtitle="Enter license details, upload portrait & signature, and preview live"
+      subtitle={editId ? 'Update license details and preview live' : 'Leave any field blank to keep the default card data shown in the live preview'}
     >
       <div className="adm-split">
         <section className="adm-card">
           <div className="adm-card-head">
             <h2>{editId ? 'Update License Details' : 'Driver & License Details'}</h2>
+            {!editId && <span className="adm-badge">Defaults Ready</span>}
           </div>
           <div className="adm-card-body">
             <form onSubmit={save}>
-              <div className="adm-form-grid">
-                <div className="adm-field">
-                  <label>Portrait Photo (PNG/JPG/WebP)</label>
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    onChange={(e) => e.target.files?.[0] && readUpload(e.target.files[0], (photoData) => setForm((f) => ({ ...f, photoData })), setError)}
-                  />
+              <div className="adm-form-section">
+                <h3 className="adm-form-section-title">License &amp; Office</h3>
+                <div className="adm-form-grid">
+                  {identityFields.map(([key, label, type]) => (
+                    <div className="adm-field" key={key}>
+                      <label>{label}</label>
+                      <input
+                        type={type || 'text'}
+                        placeholder={!editId && type !== 'date' ? `Default: ${DEMO_DEFAULTS[key]}` : undefined}
+                        value={form[key] || ''}
+                        onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
+                      />
+                    </div>
+                  ))}
                 </div>
-                <div className="adm-field">
-                  <label>Holder Signature (PNG/JPG/WebP)</label>
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    onChange={(e) => e.target.files?.[0] && readUpload(e.target.files[0], (signatureData) => setForm((f) => ({ ...f, signatureData })), setError)}
-                  />
-                </div>
+              </div>
 
-                {textFields.map(([key, label, type]) => (
-                  <div className="adm-field" key={key}>
-                    <label>{label}</label>
+              <div className="adm-form-section">
+                <h3 className="adm-form-section-title">Holder &amp; Contact</h3>
+                <div className="adm-form-grid">
+                  {personalFields.map(([key, label, type]) => (
+                    <div className="adm-field" key={key}>
+                      <label>{label}</label>
+                      <input
+                        type={type || 'text'}
+                        placeholder={!editId && type !== 'date' ? `Default: ${DEMO_DEFAULTS[key]}` : undefined}
+                        value={form[key] || ''}
+                        onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="adm-form-section">
+                <h3 className="adm-form-section-title">Portrait &amp; Signature</h3>
+                <div className="adm-form-grid">
+                  <div className="adm-field">
+                    <label>Portrait Photo (Optional — uses default if empty)</label>
                     <input
-                      type={type || 'text'}
-                      value={form[key] || ''}
-                      onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      onChange={(e) => e.target.files?.[0] && readUpload(e.target.files[0], (photoData) => setForm((f) => ({ ...f, photoData })), setError)}
                     />
                   </div>
-                ))}
+                  <div className="adm-field">
+                    <label>Holder Signature (Optional — uses default if empty)</label>
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      onChange={(e) => e.target.files?.[0] && readUpload(e.target.files[0], (signatureData) => setForm((f) => ({ ...f, signatureData })), setError)}
+                    />
+                  </div>
+                </div>
               </div>
 
               {error && <p className="admin-error">{error}</p>}
@@ -158,7 +231,7 @@ export function RecordForm({
             <strong style={{ fontSize: 14 }}>Live Card Preview</strong>
             <span style={{ fontSize: 12, color: 'var(--adm-muted)' }}>Front &amp; Back</span>
           </div>
-          <DemoCard record={form} qr={previewQr} />
+          <DemoCard record={previewRecord} qr={previewQr} useDefaultMedia={!editId} />
         </section>
       </div>
     </AdminShell>

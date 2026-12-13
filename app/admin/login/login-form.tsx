@@ -33,28 +33,46 @@ export function LoginForm() {
   }
 
   return (
-    <form className="login-card" onSubmit={onSubmit}>
-      <div className="login-brand">
-        <img src="/emblem_of_Nepal.png" alt="DOTM Nepal" width={48} height={40} style={{ objectFit: 'contain' }} />
-        <div>
-          <div className="admin-eyebrow">DOTM NEPAL</div>
-          <h1>Admin Console</h1>
+    <main className="login-page">
+      <form className="login-card" onSubmit={onSubmit}>
+        <div className="login-brand">
+          <img src="/emblem_of_Nepal.png" alt="DOTM Nepal" width={52} height={44} style={{ objectFit: 'contain' }} />
+          <div>
+            <div className="admin-eyebrow">DOTM NEPAL</div>
+            <h1>Admin Console</h1>
+          </div>
         </div>
-      </div>
-      <p>Sign in to manage driving license records and verification cards.</p>
-      <label>
-        Username
-        <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required />
-      </label>
-      <label>
-        Password
-        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
-      </label>
-      {error && <p className="admin-error" role="alert">{error}</p>}
-      <button className="admin-primary" type="submit" disabled={busy}>
-        {busy ? 'Signing in…' : 'Sign In'}
-      </button>
-      <Link className="back-link" href="/">&larr; Return to License Search</Link>
-    </form>
+        <p>Sign in to manage driving license records and verification cards.</p>
+        <label>
+          Username
+          <input
+            type="text"
+            name="username"
+            placeholder="Enter username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            autoComplete="username"
+            required
+          />
+        </label>
+        <label>
+          Password
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            required
+          />
+        </label>
+        {error && <p className="admin-error" role="alert">{error}</p>}
+        <button className="admin-primary" type="submit" disabled={busy}>
+          {busy ? 'Signing in…' : 'Sign In'}
+        </button>
+        <Link className="back-link" href="/">&larr; Return to License Search</Link>
+      </form>
+    </main>
   );
 }

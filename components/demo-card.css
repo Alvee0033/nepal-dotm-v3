@@ -9,9 +9,9 @@
 
 .print-sheet { container-type: inline-size; width: 100%; display: grid; place-items: center; padding: 24px; margin-bottom: 24px; background: white; box-shadow: 0 5px 30px #0001; }
 
-.tpl-card { position: relative; overflow: hidden; width: min(100%, 920px); user-select: none; font-family: Arial, Helvetica, sans-serif; }
-.tpl-card-front { aspect-ratio: 1282 / 827; }
-.tpl-card-back { aspect-ratio: 1232 / 782; }
+.tpl-card { position: relative; overflow: hidden; width: min(100%, 920px); user-select: none; font-family: Arial, Helvetica, sans-serif; border-radius: 12px; }
+.tpl-card-front { aspect-ratio: 1282 / 827; background: #cfe6e1; }
+.tpl-card-back { aspect-ratio: 1232 / 782; background: #bdd798; }
 .tpl-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
 
 .tpl-val {
@@ -94,14 +94,18 @@
 
 .verify-cards-wrap {
   background: #f1f5fc;
-  padding: 20px;
-  border-radius: 6px;
+  padding: 24px 16px;
+  border-radius: 10px;
   margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
 }
 .verify-cards-wrap .demo-card-pair {
   display: grid;
-  gap: 14px;
-  max-width: 520px;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
 }
 .verify-cards-wrap .print-sheet {
   min-height: 0;

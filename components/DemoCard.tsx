@@ -1,6 +1,19 @@
 import type { RecordInput } from '../lib/validation';
 
-export function DemoCard({ record, qr, verifyUrl }: { record: RecordInput; qr?: string; verifyUrl?: string }) {
+export function DemoCard({
+  record,
+  qr,
+  verifyUrl,
+  useDefaultMedia = false,
+}: {
+  record: RecordInput;
+  qr?: string;
+  verifyUrl?: string;
+  useDefaultMedia?: boolean;
+}) {
+  const photoSrc = record.photoData || (useDefaultMedia ? '/sample-photo.png' : '');
+  const sigSrc = record.signatureData || (useDefaultMedia ? '/sample-sig.png' : '');
+
   return (
     <div className="demo-card-pair">
       <section className="print-sheet">
@@ -9,7 +22,15 @@ export function DemoCard({ record, qr, verifyUrl }: { record: RecordInput; qr?: 
           id="demo-card-front"
           aria-label="Front card preview"
         >
-          <img className="tpl-bg" src="/card-front.png" alt="" aria-hidden="true" />
+          <img
+            className="tpl-bg"
+            src="/card-front.png"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+          />
 
           <span className="tpl-val" style={{ left: '15.44%', top: '21.20%', maxWidth: '24%' }}>{record.licenseNumber}</span>
           <span className="tpl-val" style={{ left: '16.07%', top: '26.00%' }}>{record.bloodGroup}</span>
@@ -28,18 +49,20 @@ export function DemoCard({ record, qr, verifyUrl }: { record: RecordInput; qr?: 
           <span className="tpl-val" style={{ left: '87.99%', top: '63.97%', maxWidth: '10%' }}>{record.category}</span>
 
           <div className="tpl-photo" style={{ left: '76.05%', top: '19.71%', width: '17.94%', height: '35.31%' }}>
-            {record.photoData ? <img src={record.photoData} alt="Holder portrait" /> : <span>No photo</span>}
+            {photoSrc ? <img src={photoSrc} alt="Holder portrait" loading="eager" decoding="sync" /> : <span>No photo</span>}
           </div>
 
           <div className="tpl-sig" style={{ left: '6.24%', top: '77.27%', width: '24.96%', height: '10.16%' }}>
             <img
               src={record.issuedBy && record.issuedBy.startsWith('data:image/') ? record.issuedBy : '/issued-by-sig.png'}
               alt="Issued by signature"
+              loading="eager"
+              decoding="sync"
             />
           </div>
 
           <div className="tpl-sig" style={{ left: '68.49%', top: '77.27%', width: '24.96%', height: '10.16%' }}>
-            {record.signatureData ? <img src={record.signatureData} alt="Holder signature" /> : null}
+            {sigSrc ? <img src={sigSrc} alt="Holder signature" loading="eager" decoding="sync" /> : null}
           </div>
         </div>
       </section>
@@ -50,11 +73,19 @@ export function DemoCard({ record, qr, verifyUrl }: { record: RecordInput; qr?: 
           id="demo-card-back"
           aria-label="Back card preview"
         >
-          <img className="tpl-bg" src="/card-back.png" alt="" aria-hidden="true" />
+          <img
+            className="tpl-bg"
+            src="/card-back.png"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+          />
 
           {qr ? (
             <div className="tpl-back-qr">
-              <img src={qr} alt="QR code to verification page" />
+              <img src={qr} alt="QR code to verification page" loading="eager" decoding="sync" />
             </div>
           ) : null}
         </div>

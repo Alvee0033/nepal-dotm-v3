@@ -1,37 +1,60 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export function LoginForm() {
   const router = useRouter();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [busy, setBusy] = useState(false);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    setError(''); setLoading(true);
+    setBusy(true);
+    setError('');
     try {
-      const response = await fetch('/api/admin/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) });
-      const result = await response.json();
-      if (!response.ok) setError(result.error || 'Sign in failed.');
-      else router.replace('/admin');
-    } catch { setError('Could not connect to the server.'); }
-    finally { setLoading(false); }
+      const response = await fetch('/api/admin/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await response.json();
+      if (!response.ok) return setError(data.error || 'Sign in failed.');
+      router.push('/admin');
+      router.refresh();
+    } catch {
+      setError('Could not connect to the server.');
+    } finally {
+      setBusy(false);
+    }
   }
 
-  return <main className="admin-login-page"><section className="admin-login-card">
-    <div className="admin-eyebrow">DOTM NEPAL</div>
-    <h1>Admin Sign In</h1>
-    <p>Sign in to manage driving license records and QR cards.</p>
-    <form onSubmit={submit}>
-      <label htmlFor="username">Username</label><input id="username" name="username" autoComplete="username" required value={username} onChange={(event) => setUsername(event.target.value)} />
-      <label htmlFor="password">Password</label><input id="password" name="password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} />
+  return (
+    <form className="login-card" onSubmit={onSubmit}>
+      <div className="login-brand">
+        <img src="/emblem_of_Nepal.png" alt="DOTM Nepal" width={48} height={40} style={{ objectFit: 'contain' }} />
+        <div>
+          <div className="admin-eyebrow">DOTM NEPAL</div>
+          <h1>Admin Console</h1>
+        </div>
+      </div>
+      <p>Sign in to manage driving license records and verification cards.</p>
+      <label>
+        Username
+        <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required />
+      </label>
+      <label>
+        Password
+        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
+      </label>
       {error && <p className="admin-error" role="alert">{error}</p>}
-      <button type="submit" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</button>
+      <button className="admin-primary" type="submit" disabled={busy}>
+        {busy ? 'Signing in…' : 'Sign In'}
+      </button>
+      <Link className="back-link" href="/">&larr; Return to License Search</Link>
     </form>
-    <a href="/">Back to search</a>
-  </section></main>;
+  );
 }

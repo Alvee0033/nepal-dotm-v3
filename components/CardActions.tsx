@@ -22,16 +22,16 @@ export function CardActions({ licenseNumber, qr }: { licenseNumber: string; qr: 
       if (!node) throw new Error('Card preview is unavailable.');
       const { toPng } = await import('html-to-image');
       const dataUrl = await toPng(node, { pixelRatio: 2, cacheBust: true });
-      download(dataUrl, `nepal-demo-${licenseNumber}-${side}.png`);
-    } catch { setError('Could not download the card image. Try Print / Save PDF.'); }
+      download(dataUrl, `nepal-dl-${licenseNumber}-${side}.png`);
+    } catch { setError('Could not download the card image. Try Download PDF.'); }
     finally { setBusy(null); }
   }
 
   return <div className="card-actions">
-    <button type="button" disabled={!!busy} onClick={() => void downloadCard('front')}>{busy === 'front' ? 'Preparing…' : 'Download front PNG'}</button>
-    <button type="button" disabled={!!busy} onClick={() => void downloadCard('back')}>{busy === 'back' ? 'Preparing…' : 'Download back PNG'}</button>
-    <button type="button" onClick={() => download(qr, `nepal-demo-${licenseNumber}-qr.png`)}>Download QR PNG</button>
-    <button type="button" onClick={() => window.print()}>Print / Save PDF</button>
+    <button type="button" disabled={!!busy} onClick={() => void downloadCard('front')}>{busy === 'front' ? 'Preparing…' : 'Download Front PNG'}</button>
+    <button type="button" disabled={!!busy} onClick={() => void downloadCard('back')}>{busy === 'back' ? 'Preparing…' : 'Download Back PNG'}</button>
+    <button type="button" onClick={() => download(qr, `nepal-dl-${licenseNumber}-qr.png`)}>Download QR PNG</button>
+    <button type="button" onClick={() => window.print()}>Download PDF</button>
     {error && <span role="alert">{error}</span>}
   </div>;
 }

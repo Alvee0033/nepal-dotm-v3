@@ -1,0 +1,28 @@
+{
+  "name": "nepal-3-license-search-replica",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3007",
+    "build": "next build",
+    "start": "next start -p 3007",
+    "setup-admin": "node scripts/setup-admin.mjs",
+    "test:api": "node scripts/api-smoke.mjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "html-to-image": "^1.11.13",
+    "next": "16.5.1",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}

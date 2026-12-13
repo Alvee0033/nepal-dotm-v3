@@ -1,6 +1,6 @@
-FROM node:20-alpine AS base
+FROM node:20-slim AS base
 
-RUN apk add --no-cache python3 make g++
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
@@ -21,4 +21,4 @@ RUN npm run build
 
 EXPOSE 3000
 
-CMD ["npm", "start", "--", "-p", "3000"]
+CMD ["npx", "next", "start", "-p", "3000"]

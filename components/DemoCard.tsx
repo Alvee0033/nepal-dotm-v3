@@ -37,11 +37,33 @@ export function DemoCard({
           <span className="tpl-val" style={{ left: '15.60%', top: '64.15%' }}>{record.issueDate}</span>
           <span className="tpl-val" style={{ left: '15.60%', top: '69.25%' }}>{record.returnDate}</span>
 
-          <span className="tpl-val" style={{ left: '44.60%', top: '26.35%', maxWidth: '30%' }}>{record.name}</span>
+          <span
+            className="tpl-val tpl-wrap"
+            style={{
+              left: '44.60%',
+              top: (record.name || '').length > 20 ? '25.50%' : '26.35%',
+              maxWidth: '30%',
+              fontSize: (record.name || '').length > 20 ? '1.65cqw' : undefined,
+              lineHeight: (record.name || '').length > 20 ? 1.08 : undefined,
+            }}
+          >
+            {record.name}
+          </span>
           <span className="tpl-val tpl-wrap" style={{ left: '46.33%', top: '32.85%', maxWidth: '28%' }}>{record.address}</span>
           <span className="tpl-val" style={{ left: '55.77%', top: '44.75%', maxWidth: '19%' }}>{record.licenseOffice}</span>
           <span className="tpl-val" style={{ left: '46.41%', top: '51.40%', maxWidth: '28%' }}>{record.dob}</span>
-          <span className="tpl-val" style={{ left: '48.20%', top: '57.90%', maxWidth: '30%' }}>{record.parentSpouse}</span>
+          <span
+            className="tpl-val tpl-wrap"
+            style={{
+              left: '48.20%',
+              top: (record.parentSpouse || '').length > 18 ? '57.10%' : '57.90%',
+              maxWidth: '28%',
+              fontSize: (record.parentSpouse || '').length > 18 ? '1.60cqw' : undefined,
+              lineHeight: (record.parentSpouse || '').length > 18 ? 1.08 : undefined,
+            }}
+          >
+            {record.parentSpouse}
+          </span>
           <span className="tpl-val" style={{ left: '54.99%', top: '64.55%', maxWidth: '20%' }}>{record.citizenshipNumber}</span>
           <span className="tpl-val" style={{ left: '51.87%', top: '70.85%', maxWidth: '23%' }}>{record.passportNumber}</span>
           <span className="tpl-val" style={{ left: '50.31%', top: '77.15%', maxWidth: '24%' }}>{record.contactNumber}</span>

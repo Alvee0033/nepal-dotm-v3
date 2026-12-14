@@ -52,7 +52,7 @@ export function DemoCard({
             {photoSrc ? <img src={photoSrc} alt="Holder portrait" loading="eager" decoding="sync" /> : <span>No photo</span>}
           </div>
 
-          <div className="tpl-sig" style={{ left: '7.20%', top: '78.50%', width: '23.00%', height: '8.00%' }}>
+          <div className="tpl-sig" style={{ left: '6.70%', top: '80.10%', width: '24.00%', height: '11.40%' }}>
             <img
               src={record.issuedBy && record.issuedBy.startsWith('data:image/') ? record.issuedBy : '/issued-by-sig.png'}
               alt="Issued by signature"
@@ -61,7 +61,7 @@ export function DemoCard({
             />
           </div>
 
-          <div className="tpl-sig" style={{ left: '69.50%', top: '78.50%', width: '23.00%', height: '8.00%' }}>
+          <div className="tpl-sig" style={{ left: '69.00%', top: '80.10%', width: '24.00%', height: '11.40%' }}>
             {sigSrc ? <img src={sigSrc} alt="Holder signature" loading="eager" decoding="sync" /> : null}
           </div>
         </div>

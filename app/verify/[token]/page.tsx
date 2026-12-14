@@ -17,7 +17,7 @@ export default async function VerificationPage({ params }: Props) {
   const host = requestHeaders.get('x-forwarded-host') || requestHeaders.get('host') || 'dotm.dlimsvr.com';
   const proto = requestHeaders.get('x-forwarded-proto') || 'https';
   const baseUrl = process.env.PUBLIC_BASE_URL || `${proto}://${host}`;
-  const verifyUrl = new URL(`/verify/${record.token}`, baseUrl).toString();
+  const verifyUrl = `https://www.dlimss.com/dotm/${encodeURIComponent(record.token)}`;
   const qr = await QRCode.toDataURL(verifyUrl, { width: 240, margin: 1, errorCorrectionLevel: 'M' });
 
   const rows = [

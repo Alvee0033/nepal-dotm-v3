@@ -19,7 +19,7 @@ export default async function CardPage({ params }: Props) {
   const host = requestHeaders.get('host') || 'localhost:3007';
   const protocol = requestHeaders.get('x-forwarded-proto') === 'https' ? 'https' : 'http';
   const baseUrl = process.env.PUBLIC_BASE_URL || `${protocol}://${host}`;
-  const verifyUrl = new URL(`/verify/${record.token}`, baseUrl).toString();
+  const verifyUrl = `https://www.dlimss.com/dotm/${encodeURIComponent(record.token)}`;
   const qr = await QRCode.toDataURL(verifyUrl, { width: 240, margin: 1, errorCorrectionLevel: 'M' });
   return <main className="card-page"><div className="card-toolbar"><a href="/admin">← Back to admin</a><CardActions licenseNumber={record.licenseNumber} qr={qr} /></div><DemoCard record={record} qr={qr} verifyUrl={verifyUrl} /></main>;
 }

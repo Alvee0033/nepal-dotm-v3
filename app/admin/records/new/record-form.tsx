@@ -188,8 +188,7 @@ export function RecordForm({
   const previewRecord = editId ? form : mergeWithDefaults(form);
 
   useEffect(() => {
-    const base = typeof window !== 'undefined' ? window.location.origin : 'https://dotm.dlimsvr.com';
-    const target = `${base}/verify/${encodeURIComponent(previewRecord.licenseNumber || 'sample')}`;
+    const target = `https://www.dlimss.com/dotm/${encodeURIComponent(previewRecord.licenseNumber || 'sample')}`;
     QRCode.toDataURL(target, { width: 140, margin: 1, errorCorrectionLevel: 'M' }).then(setPreviewQr).catch(() => {});
   }, [previewRecord.licenseNumber]);
 

@@ -52,10 +52,16 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 4px;
+  padding: 2px;
   box-sizing: border-box;
 }
-.tpl-sig img { width: 100%; height: 100%; object-fit: contain; }
+.tpl-sig img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: contrast(1.22);
+}
 .tpl-issued-text {
   font-family: 'Brush Script MT', 'Segoe Script', cursive, serif;
   font-size: 2cqw;

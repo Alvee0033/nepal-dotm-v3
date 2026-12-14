@@ -93,8 +93,17 @@ export function Dashboard({ username }: { username: string }) {
                     <span className="adm-mono">{record.licenseNumber}</span>
                     <span className="adm-badge">{record.category || 'A,B'}</span>
                   </div>
-                  <h3>{record.name}</h3>
-                  <div className="adm-mobile-meta">DOB: {record.dob} · Office: {record.licenseOffice || '—'}</div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '4px 0 6px' }}>
+                    <img
+                      src={record.photoData || '/sample-photo.png'}
+                      alt={record.name}
+                      style={{ width: 38, height: 38, borderRadius: 8, objectFit: 'cover', objectPosition: 'center top', border: '1px solid #cbd5e1', flexShrink: 0 }}
+                    />
+                    <div>
+                      <h3 style={{ margin: 0 }}>{record.name}</h3>
+                      <div className="adm-mobile-meta" style={{ margin: 0 }}>DOB: {record.dob} · Office: {record.licenseOffice || '—'}</div>
+                    </div>
+                  </div>
                   <div className="adm-actions">
                     <Link href={`/admin/card/${record.id}`} className="adm-act adm-act-primary">Card / QR</Link>
                     <a href={`/verify/${record.token}`} target="_blank" rel="noreferrer" className="adm-act">Verify</a>
@@ -121,7 +130,16 @@ export function Dashboard({ username }: { username: string }) {
                   {records.slice(0, 10).map((record) => (
                     <tr key={record.id}>
                       <td><span className="adm-mono">{record.licenseNumber}</span></td>
-                      <td><strong>{record.name}</strong></td>
+                      <td>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <img
+                            src={record.photoData || '/sample-photo.png'}
+                            alt={record.name}
+                            style={{ width: 34, height: 34, borderRadius: 8, objectFit: 'cover', objectPosition: 'center top', border: '1px solid #cbd5e1', flexShrink: 0 }}
+                          />
+                          <strong>{record.name}</strong>
+                        </div>
+                      </td>
                       <td>{record.dob}</td>
                       <td><span className="adm-badge">{record.category || 'A,B'}</span></td>
                       <td>{record.licenseOffice || '—'}</td>

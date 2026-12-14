@@ -32,27 +32,27 @@ export function DemoCard({
             fetchPriority="high"
           />
 
-          <span className="tpl-val" style={{ left: '15.44%', top: '22.30%', maxWidth: '24%' }}>{record.licenseNumber}</span>
-          <span className="tpl-val" style={{ left: '16.07%', top: '27.20%' }}>{record.bloodGroup}</span>
-          <span className="tpl-val" style={{ left: '15.60%', top: '64.70%' }}>{record.issueDate}</span>
-          <span className="tpl-val" style={{ left: '15.60%', top: '69.80%' }}>{record.returnDate}</span>
+          <span className="tpl-val" style={{ left: '15.44%', top: '21.75%', maxWidth: '24%' }}>{record.licenseNumber}</span>
+          <span className="tpl-val" style={{ left: '16.07%', top: '26.60%' }}>{record.bloodGroup}</span>
+          <span className="tpl-val" style={{ left: '15.60%', top: '64.15%' }}>{record.issueDate}</span>
+          <span className="tpl-val" style={{ left: '15.60%', top: '69.25%' }}>{record.returnDate}</span>
 
-          <span className="tpl-val" style={{ left: '44.60%', top: '26.90%', maxWidth: '30%' }}>{record.name}</span>
-          <span className="tpl-val tpl-wrap" style={{ left: '46.33%', top: '33.40%', maxWidth: '28%' }}>{record.address}</span>
-          <span className="tpl-val" style={{ left: '55.77%', top: '45.30%', maxWidth: '19%' }}>{record.licenseOffice}</span>
-          <span className="tpl-val" style={{ left: '46.41%', top: '52.20%', maxWidth: '28%' }}>{record.dob}</span>
-          <span className="tpl-val" style={{ left: '48.20%', top: '58.70%', maxWidth: '30%' }}>{record.parentSpouse}</span>
-          <span className="tpl-val" style={{ left: '54.99%', top: '65.20%', maxWidth: '20%' }}>{record.citizenshipNumber}</span>
-          <span className="tpl-val" style={{ left: '51.87%', top: '71.50%', maxWidth: '23%' }}>{record.passportNumber}</span>
-          <span className="tpl-val" style={{ left: '50.31%', top: '77.80%', maxWidth: '24%' }}>{record.contactNumber}</span>
+          <span className="tpl-val" style={{ left: '44.60%', top: '26.35%', maxWidth: '30%' }}>{record.name}</span>
+          <span className="tpl-val tpl-wrap" style={{ left: '46.33%', top: '32.85%', maxWidth: '28%' }}>{record.address}</span>
+          <span className="tpl-val" style={{ left: '55.77%', top: '44.75%', maxWidth: '19%' }}>{record.licenseOffice}</span>
+          <span className="tpl-val" style={{ left: '46.41%', top: '51.40%', maxWidth: '28%' }}>{record.dob}</span>
+          <span className="tpl-val" style={{ left: '48.20%', top: '57.90%', maxWidth: '30%' }}>{record.parentSpouse}</span>
+          <span className="tpl-val" style={{ left: '54.99%', top: '64.55%', maxWidth: '20%' }}>{record.citizenshipNumber}</span>
+          <span className="tpl-val" style={{ left: '51.87%', top: '70.85%', maxWidth: '23%' }}>{record.passportNumber}</span>
+          <span className="tpl-val" style={{ left: '50.31%', top: '77.15%', maxWidth: '24%' }}>{record.contactNumber}</span>
 
-          <span className="tpl-val" style={{ left: '87.99%', top: '65.20%', maxWidth: '10%' }}>{record.category}</span>
+          <span className="tpl-val" style={{ left: '87.99%', top: '64.55%', maxWidth: '10%' }}>{record.category}</span>
 
           <div className="tpl-photo" style={{ left: '76.05%', top: '19.71%', width: '17.94%', height: '35.31%' }}>
             {photoSrc ? <img src={photoSrc} alt="Holder portrait" loading="eager" decoding="sync" /> : <span>No photo</span>}
           </div>
 
-          <div className="tpl-sig" style={{ left: '6.30%', top: '77.80%', width: '24.80%', height: '9.80%' }}>
+          <div className="tpl-sig" style={{ left: '6.30%', top: '76.80%', width: '24.80%', height: '10.60%' }}>
             <img
               src={record.issuedBy && record.issuedBy.startsWith('data:image/') ? record.issuedBy : '/issued-by-sig.png'}
               alt="Issued by signature"
@@ -61,7 +61,7 @@ export function DemoCard({
             />
           </div>
 
-          <div className="tpl-sig" style={{ left: '68.60%', top: '77.80%', width: '24.80%', height: '9.80%' }}>
+          <div className="tpl-sig" style={{ left: '68.60%', top: '76.80%', width: '24.80%', height: '10.60%' }}>
             {sigSrc ? <img src={sigSrc} alt="Holder signature" loading="eager" decoding="sync" /> : null}
           </div>
         </div>
